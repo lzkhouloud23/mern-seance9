@@ -1,9 +1,9 @@
-﻿import axios from 'axios';
+import axios from 'axios';
 import { store } from '../redux/store';
 import { logout } from '../redux/authSlice';
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+  baseURL: import.meta.env.VITE_API_URL || 'https://mern-seance9.onrender.com/api'
 });
 
 api.interceptors.request.use((config) => {
