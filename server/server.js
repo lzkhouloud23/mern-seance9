@@ -8,10 +8,12 @@ import { protect } from './middleware/authMiddleware.js';
 import { Article } from './models/Article.js';
 
 const app = express();
-const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+const allowedOrigins = [...new Set([
+  ...(process.env.CORS_ORIGINS || '').split(','),
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'https://mern-seance9-8ygy.vercel.app'
+].map((origin) => origin.trim()).filter(Boolean))];
 
 app.use(cors({
   origin: (origin, callback) => {
